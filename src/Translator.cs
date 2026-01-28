@@ -190,7 +190,7 @@ namespace LiveCaptionsTranslator
             }
         }
 
-        public static async Task DisplayLoop()
+        public static async Task DisplayLoop(OutputHandler outputHandler)
         {
             while (true)
             {
@@ -222,6 +222,8 @@ namespace LiveCaptionsTranslator
                         Caption.OverlayCurrentTranslation = match.Groups[2].Value.Trim();
                     }
                 }
+
+                await outputHandler.BroadcastToClients(Caption.OverlayOriginalCaption, $"{Caption.OverlayPreviousTranslation}{Caption.OverlayCurrentTranslation}");
 
                 // If the original sentence is a complete sentence, choke for better visual experience.
                 if (isChoke)
